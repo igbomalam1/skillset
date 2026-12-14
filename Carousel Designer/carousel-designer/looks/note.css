@@ -1,0 +1,38 @@
+/* NOTE · reads like a post from a person, not an ad. Native, plain, fast.
+   For founders, coaches, opinions, threads. The words do the work. */
+.look-note .slide { background: #FFFFFF; color: #0F1419; font-family: Inter, system-ui, sans-serif; }
+.look-note.dark .slide { background: #000; color: #E7E9EA; }
+.look-note .chrome.top { height: 84px; }
+.look-note .av { width: 84px; height: 84px; }
+.look-note .av.ini { font-size: 38px; }
+.look-note .names b { font-size: 34px; }
+.look-note .names em { font-size: 30px; }
+.look-note .main { justify-content: center; gap: 40px; padding-top: 48px; }
+.look-note .title { font-family: Inter, sans-serif; font-weight: 700; letter-spacing: -0.022em; line-height: 1.16; text-wrap: pretty; }
+.look-note h1.title { font-weight: 800; line-height: 1.1; }
+.look-note .body, .look-note .sub { font-weight: 400; line-height: 1.38; max-width: 34ch; color: #2F3336; }
+.look-note.dark .body, .look-note.dark .sub { color: #C4C8CC; }
+.look-note .kicker { color: var(--deep); letter-spacing: 0.04em; font-size: 32px; }
+.look-note .hl { color: var(--deep); font-weight: inherit; }
+.look-note.dark .hl { color: var(--bright); }
+.look-note .num { font-family: Inter, sans-serif; font-size: 40px; font-weight: 700; letter-spacing: 0; color: #536471; }
+.look-note .num::after { content: " /"; }
+.look-note .big { font-family: Inter, sans-serif; color: var(--deep); font-weight: 800; }
+.look-note.dark .big { color: var(--bright); }
+.look-note .items { gap: 30px; }
+.look-note .items .mk { width: 44px; height: 44px; background: none; color: var(--deep); margin-top: 6px; }
+.look-note .items .mk svg { width: 40px; height: 40px; }
+.look-note .m-num .mk { font-size: 40px; width: 52px; justify-content: start; }
+.look-note .items .tx { font-weight: 500; }
+.look-note .col { border: 2px solid #E1E5E8; padding: 26px 30px 30px; }
+.look-note.dark .col { border-color: #2F3336; }
+.look-note .col.bad .label { color: #8B98A5; } .look-note .col.good .label { color: var(--deep); }
+.look-note .col.good { border-color: var(--deep); border-width: 3px; }
+.look-note .col li { font-weight: 500; }
+.look-note .action { background: var(--brand); color: var(--on-brand); }
+.look-note .stars { color: #F5B301; }
+.look-note .quote { font-weight: 500; }
+.look-note .prog { flex-basis: 240px; height: 5px; }
+.look-note .count { font-size: 30px; color: #536471; opacity: 1; }
+/* art in a note is an attached picture, with a soft frame */
+.look-note .art { filter: none; }

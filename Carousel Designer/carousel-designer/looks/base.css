@@ -1,0 +1,188 @@
+/* ======================================================================
+ * Carousel Designer · the frame every look shares.
+ * Layers on the strip: slide colour < .fullbg/.deco (1) < .art (2) < words (3),
+ * so an object placed across a seam continues on the next slide.
+ * ==================================================================== */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { background: #000; -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision; }
+#strip { position: relative; overflow: hidden; }
+.slide { position: absolute; top: 0; width: var(--W); height: var(--H); display: flex; flex-direction: column;
+  padding: var(--pt) var(--pr) var(--pb) var(--pl); overflow: visible; }
+.slide > .deco, .slide > .fullbg { position: absolute; inset: 0; z-index: 1; pointer-events: none; overflow: hidden; }
+.fullbg img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.chrome, .main { position: relative; z-index: 3; }
+.art { position: absolute; z-index: 2; display: block; pointer-events: none; }
+
+/* --- chrome: who's talking, where you are, keep swiping --------------- */
+.chrome.top { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; flex: none; }
+.who { display: flex; align-items: center; gap: 18px; min-width: 0; }
+.av { width: 60px; height: 60px; border-radius: 50%; object-fit: cover; flex: none; }
+.av.ini { display: grid; place-items: center; font: 700 28px/1 Inter, system-ui, sans-serif; background: var(--brand); color: var(--on-brand); }
+.names { display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.names b { font: 700 32px/1.05 Inter, system-ui, sans-serif; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.names em { font: 500 28px/1.05 Inter, system-ui, sans-serif; font-style: normal; opacity: 0.62; white-space: nowrap; }
+.count { display: none; font: 600 30px/1 Inter, system-ui, sans-serif; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; opacity: 0.7; flex: none; }
+.count i { font-style: normal; margin: 0 0.18em; opacity: 0.5; }
+
+.chrome.bottom { display: flex; align-items: center; justify-content: space-between; gap: 32px; height: 56px; flex: none; }
+.prog { position: relative; flex: 0 1 300px; height: 6px; border-radius: 6px; background: currentColor; opacity: 0.9; overflow: hidden; }
+.prog::before { content: ""; position: absolute; inset: 0; background: inherit; }
+.prog { background: color-mix(in srgb, currentColor 18%, transparent); }
+.prog i { position: absolute; left: 0; top: 0; bottom: 0; background: currentColor; border-radius: 6px; }
+.cue { display: inline-flex; align-items: center; gap: 12px; font: 700 30px/1 Inter, system-ui, sans-serif; white-space: nowrap; }
+.cue svg { width: 40px; height: 40px; }
+.cue.mini { opacity: 0.55; } .cue.mini svg { width: 36px; height: 36px; }
+.cue.end { gap: 22px; opacity: 0.75; } .cue.end svg { width: 38px; height: 38px; }
+
+/* --- the words ------------------------------------------------------- */
+.main { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; justify-content: center; gap: 34px; padding: 40px 0; overflow: hidden; }
+.main > * { flex: none; }
+.title, h1.title { font-weight: 800; line-height: 1.0; letter-spacing: -0.02em; text-wrap: balance; overflow-wrap: normal; word-break: normal; hyphens: none; }
+.body, .sub { font-weight: 500; line-height: 1.32; text-wrap: pretty; max-width: 30ch; }
+.sub { max-width: 26ch; }
+.kicker { font: 700 32px/1.2 Inter, system-ui, sans-serif; letter-spacing: 0.08em; text-transform: uppercase; }
+.hl { font-style: normal; }
+.num { font-weight: 800; line-height: 0.9; font-size: 132px; letter-spacing: -0.04em; }
+.big { font-weight: 800; line-height: 0.88; letter-spacing: -0.05em; white-space: nowrap; }
+.source { font: 500 32px/1.3 Inter, system-ui, sans-serif; opacity: 0.6; }
+
+.items { list-style: none; display: flex; flex-direction: column; gap: 26px; }
+.items li { display: flex; align-items: flex-start; gap: 26px; }
+.items .mk { flex: none; width: 60px; height: 60px; border-radius: 50%; display: grid; place-items: center; font: 800 30px/1 Inter, system-ui, sans-serif; margin-top: -2px; }
+.items .mk svg { width: 36px; height: 36px; }
+.items .tx { font-weight: 600; line-height: 1.25; padding-top: 4px; text-wrap: pretty; }
+
+.cols { display: flex; flex-direction: column; gap: 24px; }
+.col { border-radius: 32px; padding: 30px 36px 34px; }
+.col .label { display: flex; align-items: center; gap: 14px; font: 800 32px/1 Inter, system-ui, sans-serif; letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 18px; }
+.col .label svg { width: 34px; height: 34px; }
+.col ul { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+.col li { font-weight: 600; line-height: 1.25; }
+
+.stars { display: flex; gap: 8px; } .stars svg { width: 46px; height: 46px; }
+.quote { font-weight: 600; line-height: 1.22; text-wrap: pretty; }
+.who { } .main .who { display: flex; align-items: center; gap: 20px; }
+.qav { width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex: none; }
+.qav.ini { display: grid; place-items: center; font: 800 36px/1 Inter, system-ui, sans-serif; background: var(--brand); color: var(--on-brand); }
+
+.main .who b { font: 700 34px/1.1 Inter, system-ui, sans-serif; }
+.main .who em { font: 500 28px/1.1 Inter, system-ui, sans-serif; font-style: normal; opacity: 0.65; }
+
+.action { display: inline-flex; align-self: flex-start; align-items: center; gap: 22px; padding: 26px 40px 26px 30px; border-radius: 999px; max-width: 100%; }
+.aico { flex: none; width: 64px; height: 64px; display: grid; place-items: center; }
+.aico svg { width: 52px; height: 52px; }
+.atx { font-weight: 800; line-height: 1.05; letter-spacing: -0.01em; }
+.also { font: 600 32px/1.3 Inter, system-ui, sans-serif; opacity: 0.7; max-width: 32ch; }
+
+/* --- screenshots of the product --------------------------------------- */
+.main > .shot { flex: 1 1 auto; min-height: 340px; display: flex; justify-content: center; align-items: flex-start; }
+.shot .screen { display: block; max-width: 100%; max-height: 100%; object-fit: contain; object-position: top; }
+.shot.phone .bezel { height: 100%; aspect-ratio: 9 / 19.5; max-width: 100%; padding: 14px; border-radius: 64px; background: #0E0E10; box-shadow: 0 30px 60px -20px rgba(0,0,0,.45); }
+.shot.phone .screen { width: 100%; height: 100%; object-fit: cover; object-position: top; border-radius: 50px; }
+.shot.browser { flex-direction: column; align-items: stretch; border-radius: 28px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -24px rgba(0,0,0,.4); border: 2px solid rgba(0,0,0,.08); }
+.shot.browser .bar { flex: none; height: 46px; display: flex; gap: 10px; align-items: center; padding: 0 20px; background: #F1F1F3; }
+.shot.browser .bar i { width: 14px; height: 14px; border-radius: 50%; background: #D4D4D8; }
+.shot.browser .screen { width: 100%; height: auto; min-height: 0; flex: 1; object-fit: cover; object-position: top; }
+.shot.plain .screen { border-radius: 28px; box-shadow: 0 24px 50px -24px rgba(0,0,0,.4); }
+
+/* --- art ----------------------------------------------------------- */
+.art-bleed { width: 64%; right: -9%; bottom: calc(var(--pb) + 66px); }
+.f-story .art-bleed { bottom: calc(var(--pb) - 40px); width: 70%; }
+.art-low { width: 40%; right: 2%; bottom: calc(var(--pb) + 66px); }
+.art-corner { width: 34%; right: 2.5%; bottom: calc(var(--pb) + 66px); }
+.art-top { width: 40%; right: 3%; top: calc(var(--pt) + 40px); }
+.art-none { display: none; }
+.t-hook.has-art .main { justify-content: flex-start; padding-top: 70px; }
+.t-hook.has-art .title { max-width: 94%; }
+.t-hook.has-art .sub { max-width: 52%; }
+.t-cta.has-art .body, .t-cta.has-art .also { max-width: 56%; }
+.has-art.t-point .body, .has-art.t-text .body { max-width: 64%; }
+.has-art.t-point .main, .has-art.t-text .main { justify-content: flex-start; padding-top: 60px; }
+
+/* Full-bleed picture behind the hook: a scrim keeps the words readable. */
+.has-bg .fullbg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(0,0,0,.62) 0%, rgba(0,0,0,.18) 45%, rgba(0,0,0,.7) 100%); }
+.has-bg, .has-bg .chrome { color: #fff !important; }
+.has-bg .main * { color: #fff !important; }
+.nb { white-space: nowrap; }
+.main .who > span:not(.qav) { display: flex; flex-direction: column; gap: 6px; }
+.first .cue { font-size: 34px; padding: 14px 22px 14px 28px; border-radius: 999px; border: 3px solid currentColor; }
+.first .cue svg { width: 40px; height: 40px; }
+
+/* Slide 2 must stand alone (Instagram re-serves it first): nothing from slide 1 spills onto it.
+   The hook's object is cut by the right edge instead: the cut is the swipe cue. */
+.slide { overflow: hidden; }
+.art-bleed { right: -14%; }
+
+/* point totals: 01/06 */
+.num small { font-size: 0.36em; letter-spacing: 0; margin-left: 0.12em; opacity: 0.55; font-weight: inherit; vertical-align: 0.08em; }
+
+/* --- show it: the small pictures of the thing --------------------------- */
+.viz { font-size: 32px; order: 10; flex: none; display: flex; flex-direction: column; gap: 0.56em; font-family: Inter, system-ui, sans-serif; }
+.viz svg { width: 1.062em; height: 1.062em; flex: none; }
+.viz-buttons { flex-direction: row; flex-wrap: wrap; gap: 0.625em; align-items: center; }
+.vb { display: inline-flex; align-items: center; gap: 0.4375em; padding: 0.75em 1.062em 0.75em 0.8125em; border-radius: 0.5625em; font: 700 1.188em/1 Inter, sans-serif; white-space: nowrap; }
+.vb.bad { background: color-mix(in srgb, currentColor 8%, transparent); color: inherit; opacity: 0.75; }
+.vb.bad b { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: color-mix(in srgb, currentColor 55%, transparent); }
+.vb.good { background: var(--brand); color: var(--on-brand); box-shadow: 0 0.4em 0.5em -0.5em color-mix(in srgb, var(--shade) 80%, transparent); }
+.viz-form { gap: 0.375em; max-width: 20em; }
+.vf { display: block; height: 2.188em; border-radius: 0.4375em; border: 3px solid color-mix(in srgb, currentColor 22%, transparent); background: #fff; color: #111; padding: 0 0.75em; font: 500 1em/2em Inter, sans-serif; }
+.vf i { font-style: normal; opacity: 0.6; }
+.vf.cut { height: 1.438em; line-height: 1.25em; font-size: 0.8125em; border-style: dashed; background: transparent; color: inherit; opacity: 0.38; text-decoration: line-through; }
+.vf:not(.cut) { border-color: var(--brand); box-shadow: 0 0 0 5px color-mix(in srgb, var(--brand) 22%, transparent); }
+.viz-phone { align-items: flex-start; }
+.vp { width: 9.4em; height: 14.2em; border-radius: 1.625em; padding: 0.375em; background: #111; box-shadow: 0 0.75em 1.562em -24px rgba(0,0,0,.5); }
+.vp-in { position: relative; height: 100%; border-radius: 1.312em; background: #fff; color: #111; padding: 2em 0.875em 0; display: flex; flex-direction: column; gap: 0.5em; overflow: hidden; }
+.vp-row { display: block; padding: 0.4375em 0.5625em; border-radius: 0.4375em; background: #EFEFF2; font: 600 0.75em/1.15 Inter, sans-serif; }
+.vp-fold { position: relative; display: block; height: 0; margin: 0.8125em -28px 0.5625em; border-top: 4px dashed var(--brand); }
+.vp-fold em { position: absolute; right: 0.4375em; top: 0.25em; font: 700 0.625em/1 Inter, sans-serif; font-style: normal; color: var(--deep); background: #fff; padding: 2px 0.1875em; }
+.vp-below { background: var(--brand); color: var(--on-brand); text-align: center; }
+.viz-chat { gap: 0.4375em; max-width: 23.75em; }
+.vc { align-self: flex-start; max-width: 86%; padding: 0.625em 0.8125em; border-radius: 0.9375em 0.9375em 0.9375em 0.25em; background: #EDEDF0; color: #111; font: 500 1em/1.3 Inter, sans-serif; }
+.vc.me { align-self: flex-end; border-radius: 0.9375em 0.9375em 0.25em 0.9375em; background: var(--brand); color: var(--on-brand); }
+.viz-bars { gap: 0.625em; max-width: 25.62em; }
+.vbar { display: grid; grid-template-columns: 6.25em 1fr auto; align-items: center; gap: 0.6875em; font: 600 1em/1.1 Inter, sans-serif; }
+.vt { height: 1.375em; border-radius: 0.3125em; background: color-mix(in srgb, currentColor 10%, transparent); overflow: hidden; }
+.vt i { display: block; height: 100%; border-radius: 0.3125em; background: color-mix(in srgb, currentColor 35%, transparent); }
+.vbar.last .vt i { background: var(--brand); }
+.vbar b { font-weight: 800; font-size: 1.188em; }
+.viz-search span { display: flex; align-items: center; gap: 0.5625em; padding: 0.75em 0.9375em; border-radius: 31.22em; background: #fff; color: #111; border: 3px solid color-mix(in srgb, #111 14%, transparent); font: 500 1.062em/1.2 Inter, sans-serif; max-width: 23.75em; }
+.viz-notice { flex-direction: row; align-items: center; gap: 0.625em; padding: 0.75em 0.875em; border-radius: 0.9375em; background: rgba(255,255,255,.92); color: #111; box-shadow: 0 0.625em 1.25em -24px rgba(0,0,0,.45); max-width: 23.75em; }
+.vn-dot { width: 2em; height: 2em; border-radius: 0.5em; background: var(--brand); flex: none; }
+.viz-notice span:last-child { display: flex; flex-direction: column; gap: 0.1875em; } .viz-notice b { font: 700 1em/1.1 Inter, sans-serif; } .viz-notice em { font: 500 0.875em/1.2 Inter, sans-serif; font-style: normal; opacity: 0.7; }
+
+/* the slide counter is off by default: Instagram and LinkedIn show their own ("counter": true brings it back) */
+.show-count .count { display: inline; }
+/* readable pictures: the cut form fields and the phone's labels */
+.vf.cut { height: 1.75em !important; line-height: 1.55em !important; font-size: 0.95em !important; opacity: 0.62 !important; }
+.vp { width: 11em !important; height: 15em !important; }
+.vp-row { font-size: 0.9em !important; }
+.vp-fold em { font-size: 0.72em !important; }
+
+/* TikTok (9:16): pictures stay out of the app's button column and caption too */
+.f-story .art { right: var(--pr) !important; }
+.f-story .art-bleed { width: 52%; bottom: calc(var(--pb) + 66px); }
+.f-story .art-low, .f-story .art-corner { width: 34%; bottom: calc(var(--pb) + 66px); }
+.f-story .t-cta.has-art .body, .f-story .t-cta.has-art .also, .f-story .t-hook.has-art .sub { max-width: 100%; }
+
+.big { padding-bottom: 0.08em; }
+.vn-dot { display: grid; place-items: center; color: var(--on-brand); }
+.vn-dot svg { width: 0.9em !important; height: 0.9em !important; }
+
+/* a star typed in the words: drawn, not left to a fallback font */
+.star-g { display: inline-block; width: 0.78em; height: 0.78em; margin-left: 0.04em; background: currentColor; vertical-align: 0.02em;
+  -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4-4.9-4.4 6.5-.7z'/></svg>") center / contain no-repeat;
+  mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'><path d='M12 2.8l2.8 6 6.5.7-4.9 4.4 1.4 6.4L12 17l-5.8 3.3 1.4-6.4-4.9-4.4 6.5-.7z'/></svg>") center / contain no-repeat; }
+/* the ask's words keep most of the width: the picture shrinks to clear them instead */
+.t-cta.has-art .body, .t-cta.has-art .also { max-width: 72%; }
+
+/* a named sender on a message: whose words these are */
+.vc-name { display: flex; align-items: center; gap: 0.5em; font: 700 0.875em/1.2 Inter, sans-serif; opacity: 0.85; margin-bottom: 0.125em; }
+.vc-name i { display: grid; place-items: center; width: 1.9em; height: 1.9em; border-radius: 50%; background: var(--brand); color: var(--on-brand); font-style: normal; font-weight: 700; }
+/* the tall TikTok frame: a big number sits with its line, not a screen away */
+.f-story.look-bold .slide.t-stat .main { justify-content: center; }
+.f-story.look-bold .slide.t-stat .main > :first-child { margin-bottom: 24px; }
+
+/* No profile badge at the top: Instagram and TikTok already show who posted, and a fake header reads as a template.
+   The slide keeps its top margin; the words use the space. ("header": true brings the badge back.) */
+.chrome.top.bare { height: 0; }
+.chrome.top.bare + .main { padding-top: 24px; }

@@ -1,0 +1,37 @@
+/* MIDNIGHT · dark, precise, a glow in the brand colour. Mono labels, a grid.
+   For AI, dev tools, crypto, trading, anything technical. */
+.look-midnight .slide { background: #0A0A0D; color: #F2F2F4; font-family: SpaceGrotesk, Inter, sans-serif; }
+.look-midnight .slide .deco { background:
+  radial-gradient(60% 45% at 85% 12%, color-mix(in srgb, var(--brand) 38%, transparent) 0%, transparent 70%),
+  linear-gradient(rgba(255,255,255,.045) 1.5px, transparent 1.5px) 0 0 / 90px 90px,
+  linear-gradient(90deg, rgba(255,255,255,.045) 1.5px, transparent 1.5px) 0 0 / 90px 90px; }
+.look-midnight .slide:nth-child(even) .deco { background:
+  radial-gradient(60% 45% at 10% 95%, color-mix(in srgb, var(--brand) 32%, transparent) 0%, transparent 70%),
+  linear-gradient(rgba(255,255,255,.045) 1.5px, transparent 1.5px) 0 0 / 90px 90px,
+  linear-gradient(90deg, rgba(255,255,255,.045) 1.5px, transparent 1.5px) 0 0 / 90px 90px; }
+.look-midnight .title { font-family: SpaceGrotesk, sans-serif; font-weight: 700; letter-spacing: -0.035em; line-height: 0.98; }
+.look-midnight .hl { color: var(--bright); text-shadow: 0 0 40px color-mix(in srgb, var(--brand) 60%, transparent); }
+.look-midnight .body, .look-midnight .sub { color: #B9BAC3; font-weight: 400; line-height: 1.4; }
+.look-midnight .kicker, .look-midnight .count, .look-midnight .source, .look-midnight .col .label { font-family: JBMono, monospace; letter-spacing: 0.06em; }
+.look-midnight .kicker { color: var(--bright); font-size: 32px; font-weight: 500; }
+.look-midnight .kicker::before { content: "// "; opacity: 0.6; }
+.look-midnight .num { font-family: JBMono, monospace; font-weight: 500; font-size: 44px; letter-spacing: 0.04em; color: var(--bright); align-self: flex-start; padding: 12px 22px; border: 2px solid color-mix(in srgb, var(--bright) 50%, transparent); border-radius: 12px; }
+.look-midnight .num::before { content: "0x"; opacity: 0.5; }
+.look-midnight .big { font-family: SpaceGrotesk, sans-serif; color: var(--bright); text-shadow: 0 0 60px color-mix(in srgb, var(--brand) 50%, transparent); }
+.look-midnight .items .mk { background: color-mix(in srgb, var(--brand) 20%, #0A0A0D); color: var(--bright); border: 2px solid color-mix(in srgb, var(--bright) 45%, transparent); border-radius: 14px; font-family: JBMono, monospace; }
+.look-midnight .items .tx { color: #E6E6EA; font-weight: 500; }
+.look-midnight .col { background: rgba(255,255,255,.04); border: 2px solid rgba(255,255,255,.1); border-radius: 22px; }
+.look-midnight .col.good { border-color: color-mix(in srgb, var(--bright) 60%, transparent); background: color-mix(in srgb, var(--brand) 14%, #0A0A0D); }
+.look-midnight .col.bad { color: #8C8D96; }
+.look-midnight .col.good .label { color: var(--bright); }
+.look-midnight .quote { font-weight: 500; }
+.look-midnight .action { background: var(--brand); color: var(--on-brand); border-radius: 18px; box-shadow: 0 0 60px -10px color-mix(in srgb, var(--brand) 70%, transparent); }
+.look-midnight .atx { font-family: JBMono, monospace; font-weight: 700; letter-spacing: 0.01em; }
+.look-midnight .stars { color: var(--bright); }
+.look-midnight .count { font-size: 28px; }
+.look-midnight .av.ini { font-family: JBMono, monospace; }
+.look-midnight .art { filter: drop-shadow(0 0 80px color-mix(in srgb, var(--brand) 45%, transparent)); }
+.look-midnight .vf { background: #15151B; color: #E6E6EA; }
+.look-midnight .vf:not(.cut) { border-color: var(--bright); }
+.look-midnight .vc { background: #1C1C24; color: #E6E6EA; }
+.look-midnight .vp-in { background: #15151B; color: #E6E6EA; } .look-midnight .vp-row { background: #23232C; }

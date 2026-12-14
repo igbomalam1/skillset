@@ -1,0 +1,43 @@
+# edit.conf — a film's manifest. Copy it into <client>/04-edits/ and
+# fill it in. Then:  pipeline/ffmpeg/build-edit.sh <client>/04-edits/edit.conf
+#
+# The CLIP files are resolved relative to <client>/03-generated-clips/.
+
+# yacht | airbnb | proposals/A-cormorant-jost
+PRESET=yacht
+OUTPUT=edit-v1.mp4
+
+# --- persistent overlay (sits on the whole film) -----------------------------
+COMPANY=BLUE HARBOUR YACHTS
+ASSET=Cruiser 50 · SEA BREEZE
+SIGNATURE={{YOUR_NAME}}
+WATERMARK={{BRAND}}
+
+# --- opening card -------------------------------------------------------------
+OPENING_KICKER=AMALFI COAST
+OPENING_TITLE=BLUE HARBOUR YACHTS
+OPENING_SUBTITLE=Cruiser 50 · SEA BREEZE
+OPENING_DUR=3.2
+
+# --- end card -----------------------------------------------------------------
+END_TITLE={{BRAND}}
+END_SUBTITLE=AI-generated content · {{YOUR_EMAIL}}
+END_DUR=3.0
+
+# --- crossfades ---------------------------------------------------------------
+# into/out of the cards (0.7-0.8)
+T_CARD=0.8
+# between clips
+T_CLIP=0.4
+
+# --- clips, in edit order -----------------------------------------------------
+# CLIP=<file> <square|vertical> [retime_factor]
+#   square   = 960x960 Kling clip, gets placed on a vertical canvas
+#   vertical = clip already 1080x1920
+#   optional retime_factor: 1.15 = 15% slower + motion interpolation
+#                           (use it ONLY on clips that judder: it costs CPU)
+CLIP=01-exterior-underway.mp4 square
+CLIP=02-cockpit.mp4 square
+CLIP=03-saloon.mp4 square 1.15
+CLIP=04-cabin.mp4 square
+CLIP=05-sunpad.mp4 square

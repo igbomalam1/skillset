@@ -1,0 +1,12 @@
+{
+  "description": "think-first: after Claude shows a success map, carry straight on into the build (the map ends its own reply so the person always sees it).",
+  "hooks": {
+    "Stop": [
+      {
+        "hooks": [
+          { "type": "command", "command": "sh \"${CLAUDE_PLUGIN_ROOT}/hooks/continue.sh\"", "timeout": 5 }
+        ]
+      }
+    ]
+  }
+}

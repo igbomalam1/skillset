@@ -1,0 +1,25 @@
+MOTION DESIGNER: START HERE
+
+Motion graphics from one sentence. Describe the video, check the storyboard, get the MP4.
+
+You need:
+  - Claude Code (https://claude.com/claude-code, with a paid Claude plan)
+    or Codex (https://developers.openai.com/codex, with a ChatGPT plan).
+  - Node.js 22 or newer (https://nodejs.org). If you don't have it, the installer tells you.
+  - ffmpeg. If it's missing, the installer tells you the one command to install it.
+  - Mac, Windows or Linux.
+
+Install (about a minute, one time):
+  1. Unzip this folder.
+  2. Open a terminal in this folder and type:  claude   (or:  codex)
+  3. Type:  hi
+     It installs Motion Designer and makes a two-second test video to prove it works.
+
+  (Or install it yourself: node install.mjs)
+
+Use it, anytime:
+  In Claude Code type  /motion-designer , in Codex  $motion-designer
+  (or just ask: "make a 20-second launch video for my app", "an animated explainer of these stats",
+   "a teaser for my site, for TikTok")
+
+More detail: README.md

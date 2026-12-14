@@ -1,0 +1,17 @@
+{
+  "name": "think-first",
+  "owner": {
+    "name": "Tobia Donadon",
+    "url": "https://tobiadonadon.com"
+  },
+  "metadata": {
+    "description": "think-first: Claude thinks before it builds."
+  },
+  "plugins": [
+    {
+      "name": "think-first",
+      "source": "./",
+      "description": "Before Claude builds anything real, it tells you in 2 lines exactly what it's going to build (or asks max 3 short, specific questions first), then builds. Never on small tasks."
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+VIDEO EDITOR: START HERE
+
+21 video skills packed into one AI editor for Claude Code.
+A clip, a link or an idea in. A finished video out.
+
+You need:
+  - Claude Code (https://claude.com/claude-code, with a paid Claude plan).
+  - Node.js 18 or newer (https://nodejs.org). If you don't have it, Claude tells you.
+  - An internet connection for the install (it fetches the HyperFrames skills).
+  - For the ffmpeg editing scripts: ffmpeg with drawtext (Mac: brew install ffmpeg-full).
+    Claude offers to install it.
+
+Install (about a minute, one time):
+  1. Unzip this folder.
+  2. Open a terminal in this folder and type:  claude
+  3. Type:  hi
+     It installs the 21 skills and checks they work.
+
+  (Or install it yourself: node install.mjs)
+
+Use it, anytime, in any Claude Code session. Just say what the video is for:
+  "make a 9:16 reel from video.mp4 with titles and captions"
+  "make a 20-second launch video for mysite.com"
+  "make a 30-second explainer from this article"
+  "cut these 6 clips into one vertical video with an end card"
+
+More detail: README.md

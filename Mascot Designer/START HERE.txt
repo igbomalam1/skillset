@@ -1,0 +1,27 @@
+MASCOT DESIGNER
+A mascot for your app, with a reason to exist. Every pose drawn, every move ready to ship.
+
+1. Unzip this folder.
+2. Open a terminal in it and type:  claude
+3. Type:  hi
+   Claude installs the skill (about a minute).
+
+Then, in your app's folder:  make a mascot for my app
+
+It asks four quick questions (what it should stand for, its personality, its colour),
+designs the character, shows you three concepts, then draws every pose of the one you pick.
+About ten minutes later you get:
+  - a film of your mascot living in an iPhone app and a Mac app, doing every move
+  - a character sheet: name, meaning, palette, all 9 poses
+  - an Xcode asset catalog (@1x @2x @3x) and a SwiftUI view with every move (iOS 17+, macOS 14+)
+  - <mascot-view> for the web, the same moves to the frame
+  - every pose as a 1024 px transparent PNG
+Then ask it to put the mascot in your app.
+
+Drawing a one-of-a-kind mascot uses your own OpenAI account: an API key, or ChatGPT
+through the Codex app (codex login). Without one, it starts from 20 ready-made mascots,
+renamed and recoloured to your brand.
+
+Needs: Claude Code, Node.js 18+, Google Chrome or Microsoft Edge (or it fetches Chromium).
+Mac, Windows or Linux (the Swift view is checked when Xcode is there).
+Made by Tobia Donadon · tobiadonadon.com

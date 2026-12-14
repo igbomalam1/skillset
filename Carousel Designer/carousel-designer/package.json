@@ -1,0 +1,11 @@
+{
+  "name": "carousel-designer",
+  "private": true,
+  "description": "Carousel Designer's runtime: cleans and colours the pictures (sharp) and renders the slides with your own Chrome (playwright-core).",
+  "type": "module",
+  "engines": { "node": ">=18.17" },
+  "dependencies": {
+    "playwright-core": "^1.55.0",
+    "sharp": "^0.34.0"
+  }
+}

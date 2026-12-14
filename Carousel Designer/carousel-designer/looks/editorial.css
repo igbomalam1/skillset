@@ -1,0 +1,36 @@
+/* EDITORIAL · a page from a good magazine. Serif headlines, italics in the
+   brand colour, hairlines, engravings. For premium, wellness, finance, B2B. */
+.look-editorial .slide { background: #F2EDE4; color: #1B1A17; font-family: Inter, sans-serif; }
+.look-editorial .slide.first, .look-editorial .slide.last { background: #1B1A17; color: #F2EDE4; }
+.look-editorial .slide.tone-brand { background: var(--deep); color: #fff; }
+.look-editorial .title { font-family: Instrument, Georgia, serif; font-weight: 400; letter-spacing: -0.018em; line-height: 0.98; }
+.look-editorial h1.title { line-height: 0.94; }
+.look-editorial .hl { font-family: Instrument, Georgia, serif; font-style: italic; color: var(--deep); }
+.look-editorial .first .hl, .look-editorial .last .hl { color: var(--bright); }
+.look-editorial .tone-brand .hl { color: #fff; }
+.look-editorial .body, .look-editorial .sub { font-weight: 400; line-height: 1.42; max-width: 32ch; }
+.look-editorial .kicker { font: 600 32px/1.2 Inter, sans-serif; letter-spacing: 0.18em; color: inherit; opacity: 0.75; padding-bottom: 22px; border-bottom: 1.5px solid currentColor; align-self: stretch; }
+.look-editorial .num { font-family: Instrument, serif; font-style: italic; font-weight: 400; font-size: 180px; letter-spacing: -0.02em; color: var(--deep); }
+.look-editorial .big { font-family: Instrument, serif; font-weight: 400; letter-spacing: -0.03em; color: var(--deep); }
+.look-editorial .items { gap: 0; border-top: 1.5px solid currentColor; }
+.look-editorial .items li { padding: 26px 0; border-bottom: 1.5px solid rgba(27,26,23,.25); gap: 30px; }
+.look-editorial .first .items li, .look-editorial .last .items li { border-bottom-color: rgba(242,237,228,.25); }
+.look-editorial .items .mk { width: auto; height: auto; border-radius: 0; font: italic 400 50px/1 Instrument, serif; color: var(--deep); margin: 0; min-width: 44px; }
+.look-editorial .items .mk svg { width: 34px; height: 34px; margin-top: 6px; }
+.look-editorial .items .tx { font-weight: 500; padding-top: 6px; }
+.look-editorial .col { border-radius: 0; padding: 26px 0 0; border-top: 1.5px solid currentColor; }
+.look-editorial .col .label { font-size: 30px; letter-spacing: 0.16em; }
+.look-editorial .col.bad { opacity: 0.6; }
+.look-editorial .col.good .label { color: var(--deep); }
+.look-editorial .col li { font-family: Instrument, serif; font-weight: 400; line-height: 1.12; }
+.look-editorial .quote { font-family: Instrument, serif; font-weight: 400; line-height: 1.08; letter-spacing: -0.01em; }
+.look-editorial .t-quote .main::before { content: "\201C"; font: italic 400 240px/0.5 Instrument, serif; color: var(--deep); height: 100px; }
+.look-editorial .action { border-radius: 0; background: var(--bright); color: #1B1A17; padding: 24px 36px 24px 28px; }
+.look-editorial .atx { font-family: Instrument, serif; font-weight: 400; letter-spacing: 0; }
+.look-editorial .stars { color: var(--deep); }
+.look-editorial .count { font-family: Instrument, serif; font-style: italic; font-size: 34px; letter-spacing: 0; }
+.look-editorial .av.ini { font-family: Instrument, serif; font-weight: 400; font-size: 34px; }
+.look-editorial .deco::before { content: ""; position: absolute; left: var(--pl); right: var(--pr); top: calc(var(--pt) + 84px); height: 1.5px; background: currentColor; opacity: 0.6; }
+.look-editorial .prog { height: 2px; }
+.look-editorial .vb, .look-editorial .vf { border-radius: 0; }
+.look-editorial .viz-chat .vc { font-family: Inter, sans-serif; }

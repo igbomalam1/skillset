@@ -1,0 +1,27 @@
+CAROUSEL DESIGNER
+Carousels that sell. Built on what converts, designed in your brand, checked before you post.
+
+1. Unzip this folder.
+2. Open a terminal in it and type:  claude
+3. Type:  hi
+   Claude installs the skill (about a minute).
+
+Then:  make a carousel
+
+It asks four quick questions about what you sell (it reads your site first, so most
+are one tap), writes the carousel on a structure that converts, and shows you three
+covers to pick from. A few minutes later you get:
+  - a video of your carousel in a phone feed, being swiped, before you post
+  - every slide at the right size: Instagram and LinkedIn (4:5), TikTok (9:16), X
+  - a PDF for LinkedIn, the caption, alt text for every slide, the DM script for
+    your comment keyword, and how to post it
+  - a score out of 20 from a second pair of eyes, and what it fixed
+
+Seven looks (pop, bold, note, editorial, studio, scrapbook, midnight), all in your colours.
+Pictures drawn just for you use your own OpenAI account (an API key, or ChatGPT
+through Codex: codex login). Without one, it still makes the whole carousel.
+Use Canva? It can put the finished carousel in your Canva.
+
+Needs: Claude Code, Node.js 18+, Google Chrome or Microsoft Edge (or it fetches Chromium).
+Mac, Windows or Linux.
+Made by Tobia Donadon · tobiadonadon.com

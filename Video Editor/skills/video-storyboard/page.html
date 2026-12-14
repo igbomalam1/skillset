@@ -1,0 +1,589 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<title>Storyboard</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231238ff'/%3E%3Crect x='8' y='9' width='7' height='14' rx='2' fill='white'/%3E%3Crect x='17' y='9' width='7' height='14' rx='2' fill='white' opacity='.6'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --blue: #1238ff;
+    --blue-deep: #0a1fa8;
+    --blue-ink: #0b2be0;
+    --ink: #0d1533;
+    --ink-2: #2a3352;
+    --muted: #4c5573;
+    --line: #e4e8f4;
+    --tint: #f3f6ff;
+    --tint-2: #e8eeff;
+    --ok: #0f8a47;
+    --warn: #b26a00;
+    --err: #c42b2b;
+    --note: #fff7df;
+    --note-line: #e9be45;
+    --radius: 24px;
+    --font: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", system-ui, Roboto, "Helvetica Neue", Arial, sans-serif;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 24px; scroll-padding-bottom: 120px; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: var(--font);
+    color: var(--ink);
+    background: var(--blue-deep);
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+  .bg {
+    position: fixed; inset: 0; z-index: -1; pointer-events: none;
+    background:
+      radial-gradient(900px 520px at 82% -8%, rgba(110, 160, 255, 0.34), transparent 62%),
+      radial-gradient(700px 600px at -10% 105%, rgba(4, 14, 110, 0.55), transparent 60%),
+      linear-gradient(165deg, #1238ff 0%, #0f2fe6 38%, #0c25c2 70%, #0a1fa8 100%);
+  }
+  .bg::after {
+    content: ""; position: absolute; inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.07) 1px, transparent 1px);
+    background-size: 22px 22px;
+    -webkit-mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
+            mask-image: linear-gradient(180deg, #000 0%, transparent 55%);
+  }
+  .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  .wrap { width: min(1040px, 100% - 32px); margin: 0 auto; padding: 56px 0 160px; }
+
+  /* ---------- header ---------- */
+  .eyebrow {
+    display: inline-flex; align-items: center; gap: 10px; margin: 0 0 22px;
+    color: #fff; font-size: 13px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+    padding: 7px 14px 7px 8px; border-radius: 999px;
+    background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22);
+  }
+  .eyebrow svg { display: block; }
+  h1 {
+    margin: 0; color: #fff; font-weight: 750; letter-spacing: -0.025em;
+    font-size: clamp(34px, 5.2vw, 56px); line-height: 1.04; max-width: 18ch; text-wrap: balance;
+  }
+  .meta { margin: 16px 0 0; color: #e3e8ff; font-size: 16px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+  .meta span { display: inline-flex; align-items: center; gap: 14px; }
+  .meta span + span::before { content: ""; width: 4px; height: 4px; border-radius: 50%; background: rgba(255,255,255,0.55); }
+  .meta b { color: #fff; font-weight: 650; }
+
+  .direction { margin-top: 32px; }
+  .lab-row { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 8px; }
+  .dlabel { color: #fff; font-size: 13px; font-weight: 650; letter-spacing: 0.08em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 8px; }
+  .dhint { color: #dbe2ff; font-size: 13.5px; }
+  #direction {
+    display: block; width: 100%; resize: none; overflow: hidden;
+    font: inherit; font-size: 17px; line-height: 1.6; color: #fff;
+    padding: 18px 20px; border-radius: 18px;
+    background: rgba(5, 14, 90, 0.28); border: 1px solid rgba(255,255,255,0.22);
+    box-shadow: inset 0 1px 0 rgba(255,255,255,0.08);
+    outline: 2px solid transparent;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+  }
+  #direction:hover { background: rgba(5, 14, 90, 0.36); border-color: rgba(255,255,255,0.34); }
+  #direction:focus { background: rgba(5, 14, 90, 0.46); border-color: #fff; box-shadow: 0 0 0 4px rgba(255,255,255,0.28); }
+
+  /* timeline strip */
+  .strip-wrap { margin-top: 32px; }
+  .strip { display: flex; gap: 4px; height: 76px; }
+  .seg {
+    position: relative; min-width: 26px; flex: 1 1 0; padding: 0; cursor: pointer;
+    border: 1px solid rgba(255,255,255,0.28); border-radius: 12px; overflow: hidden;
+    background: #0a1a8a 50% 28%/cover no-repeat; color: #fff; font: inherit;
+    transition: transform .18s ease, border-color .18s;
+  }
+  .seg::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(3, 8, 50, 0.65)); }
+  .seg:hover { transform: translateY(-2px); border-color: #fff; }
+  .seg:focus-visible { outline: 3px solid #fff; outline-offset: 2px; }
+  .seg span { position: absolute; left: 7px; bottom: 6px; z-index: 1; font-size: 12px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .ticks { display: flex; justify-content: space-between; margin-top: 8px; color: #dbe2ff; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+
+  /* ---------- scenes ---------- */
+  .scenes { list-style: none; margin: 36px 0 0; padding: 0; display: grid; gap: 22px; }
+  .card {
+    position: relative; background: #fff; border-radius: var(--radius);
+    padding: 28px; display: grid; column-gap: 36px; row-gap: 18px;
+    grid-template-columns: var(--shot-w, 228px) minmax(0, 1fr);
+    grid-template-areas: "shot top" "shot fields";
+    grid-template-rows: auto 1fr;
+    box-shadow: 0 1px 0 rgba(255,255,255,0.6) inset, 0 2px 6px rgba(3, 10, 70, 0.10), 0 28px 60px -24px rgba(3, 10, 70, 0.55);
+    scroll-margin-top: 24px;
+  }
+  .landscape .card { --shot-w: 380px; }
+  .shot { grid-area: shot; margin: 0; position: relative; align-self: start; }
+  .shot .frame {
+    position: relative; border-radius: 16px; overflow: hidden; background: var(--tint-2);
+    aspect-ratio: var(--ar, 9 / 16); box-shadow: 0 0 0 1px rgba(13, 21, 51, 0.06);
+  }
+  .shot img { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .why .lab { margin-bottom: 1px; }
+  .shot .missing { position: absolute; inset: 0; display: grid; place-items: center; padding: 16px; text-align: center; color: var(--muted); font-size: 13px; }
+  .tc {
+    position: absolute; left: 10px; bottom: 10px; padding: 5px 10px; border-radius: 999px;
+    background: rgba(5, 10, 36, 0.74); color: #fff; font-size: 12.5px; font-weight: 650; letter-spacing: 0.01em;
+    font-variant-numeric: tabular-nums; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  }
+  .top { grid-area: top; min-width: 0; }
+  .head { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+  .num {
+    font-size: 30px; font-weight: 780; line-height: 1; letter-spacing: -0.03em; color: var(--blue);
+    font-variant-numeric: tabular-nums;
+  }
+  .head .rule { flex: 1; height: 1px; background: var(--line); }
+  .dur { color: var(--muted); font-size: 13.5px; font-weight: 600; font-variant-numeric: tabular-nums; }
+  .say {
+    margin: 0; padding-left: 14px; border-left: 3px solid var(--tint-2);
+    font-style: italic; font-size: 15px; line-height: 1.55; color: var(--ink-2);
+  }
+  .fields { grid-area: fields; min-width: 0; display: grid; gap: 16px; align-content: start; }
+  .lab {
+    display: inline-flex; align-items: center; gap: 7px; margin: 0 0 5px;
+    font-size: 12px; font-weight: 700; letter-spacing: 0.085em; text-transform: uppercase; color: var(--muted);
+  }
+  .lab svg { color: var(--blue); opacity: .85; }
+  .happen { margin: 0; font-size: 15.5px; line-height: 1.55; color: var(--ink-2); }
+
+  .edit {
+    display: block; width: calc(100% + 20px); margin: 0 -10px; resize: none; overflow: hidden;
+    font: inherit; font-size: 15.5px; line-height: 1.55; color: var(--ink);
+    padding: 7px 10px; border-radius: 12px; border: 1.5px solid transparent; background: transparent;
+    outline: 2px solid transparent;
+    transition: background .15s, border-color .15s, box-shadow .15s;
+  }
+  .edit:hover { background: var(--tint); }
+  .edit:focus { background: #fff; border-color: var(--blue); box-shadow: 0 0 0 4px rgba(18, 56, 255, 0.16); }
+  .plan .lab { color: var(--blue); }
+  .plan .edit {
+    width: 100%; margin: 0; padding: 12px 14px; background: var(--tint);
+    font-size: 16.5px; font-weight: 500; color: var(--ink); border-color: #dfe6ff;
+  }
+  .plan .edit:hover { background: var(--tint-2); }
+  .plan .edit:focus { background: #fff; border-color: var(--blue); }
+  .note .edit {
+    width: 100%; margin: 0; padding: 10px 14px; border: 1.5px dashed #b9c0d6; background: #fff; font-size: 15px;
+  }
+  .note .edit::placeholder { color: #5d6680; opacity: 1; }
+  .note .edit:hover { border-color: #8d96b3; background: #fff; }
+  .note .edit:focus { border-style: solid; border-color: var(--blue); }
+  .note.filled .edit { border-style: solid; border-color: var(--note-line); background: var(--note); }
+  .note.filled .lab { color: #7a5200; }
+  .edit[readonly] { cursor: default; }
+
+  /* ---------- bar ---------- */
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 10;
+    display: flex; justify-content: center; pointer-events: none;
+  }
+  .bar-in {
+    pointer-events: auto; width: min(1040px, 100% - 32px);
+    display: flex; align-items: center; gap: 18px;
+    padding: 12px 12px 12px 22px; border-radius: 22px;
+    background: rgba(255,255,255,0.97); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px);
+    box-shadow: 0 1px 0 rgba(255,255,255,0.8) inset, 0 24px 60px -12px rgba(2, 8, 60, 0.6), 0 2px 8px rgba(2, 8, 60, 0.18);
+  }
+  .status { margin: 0; display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 650; color: var(--ink); white-space: nowrap; }
+  .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 0 4px rgba(15, 138, 71, 0.14); flex: none; }
+  .status[data-s="saving"] .dot { background: #e0a100; box-shadow: 0 0 0 4px rgba(224, 161, 0, 0.18); }
+  .status[data-s="error"] .dot { background: var(--err); box-shadow: 0 0 0 4px rgba(196, 43, 43, 0.15); }
+  .status[data-s="error"] { color: var(--err); white-space: normal; }
+  .bar-hint { margin: 0; color: var(--muted); font-size: 14px; flex: 1; min-width: 0; }
+  .approve {
+    margin-left: auto; flex: none; display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+    font: inherit; font-size: 17px; font-weight: 700; letter-spacing: -0.005em; color: #fff;
+    background: var(--blue); border: 0; border-radius: 15px; padding: 16px 26px; cursor: pointer;
+    box-shadow: 0 10px 24px -8px rgba(18, 56, 255, 0.7), inset 0 1px 0 rgba(255,255,255,0.18);
+    transition: background .15s, transform .1s;
+  }
+  .approve:hover { background: var(--blue-ink); }
+  .approve:active { transform: scale(0.98); }
+  .approve:focus-visible { outline: 3px solid var(--blue); outline-offset: 3px; }
+  .approve[disabled] { opacity: .7; cursor: progress; }
+  .approve svg { transition: transform .2s; }
+  .approve:hover svg { transform: translateX(3px); }
+
+  /* ---------- states ---------- */
+  .notice {
+    margin-top: 40px; padding: 22px 24px; border-radius: 18px; background: #fff; color: var(--ink);
+    font-size: 16px; line-height: 1.55; box-shadow: 0 24px 60px -20px rgba(2, 8, 60, .5);
+  }
+  .notice b { display: block; font-size: 18px; margin-bottom: 4px; }
+  .done {
+    position: fixed; inset: 0; z-index: 20; display: grid; place-items: center; padding: 24px;
+    background: radial-gradient(700px 420px at 50% 30%, rgba(110, 160, 255, 0.35), transparent 65%), linear-gradient(165deg, rgba(18, 56, 255, 0.9), rgba(10, 31, 168, 0.94));
+    -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px);
+    animation: fade .3s ease both;
+  }
+  .done[hidden] { display: none; }
+  .done-card {
+    width: min(460px, 100%); background: #fff; border-radius: 28px; padding: 40px 36px 36px; text-align: center;
+    box-shadow: 0 40px 100px -20px rgba(2, 8, 60, 0.7);
+    animation: rise .45s cubic-bezier(.2, .8, .2, 1) both;
+  }
+  .check { width: 68px; height: 68px; margin: 0 auto 20px; border-radius: 50%; display: grid; place-items: center; background: var(--blue); color: #fff; box-shadow: 0 14px 30px -10px rgba(18, 56, 255, .8); }
+  .done h2 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.02em; }
+  .done p { margin: 0; font-size: 17px; line-height: 1.5; color: var(--ink-2); }
+  .done .small { margin-top: 18px; font-size: 14px; color: var(--muted); }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes rise { from { opacity: 0; transform: translateY(14px) scale(.98); } }
+
+  .foot { margin: 28px 0 0; text-align: center; color: #dbe2ff; font-size: 14px; }
+
+  /* ---------- phone ---------- */
+  @media (max-width: 720px) {
+    .wrap { padding-top: 32px; padding-bottom: 150px; }
+    .eyebrow { font-size: 12px; margin-bottom: 18px; }
+    .meta { font-size: 15px; }
+    .meta .file { display: none; }
+    .direction { margin-top: 24px; }
+    #direction { font-size: 16px; padding: 14px 16px; }
+    .dhint { display: none; }
+    .strip { height: 56px; gap: 3px; }
+    .seg { border-radius: 9px; min-width: 22px; }
+    .seg span { left: 5px; bottom: 4px; font-size: 11px; }
+    .scenes { gap: 16px; margin-top: 28px; }
+    .card {
+      padding: 16px; column-gap: 16px; row-gap: 16px; border-radius: 20px;
+      grid-template-columns: 112px minmax(0, 1fr);
+      grid-template-areas: "shot top" "fields fields";
+      grid-template-rows: auto auto;
+    }
+    .landscape .card { grid-template-columns: minmax(0, 1fr); grid-template-areas: "shot" "top" "fields"; }
+    .shot .frame { border-radius: 12px; }
+    .tc { left: 6px; bottom: 6px; font-size: 11px; padding: 4px 7px; }
+    .num { font-size: 24px; }
+    .head { margin-bottom: 8px; }
+    .say { font-size: 14px; padding-left: 10px; }
+    .bar { bottom: max(10px, env(safe-area-inset-bottom)); }
+    .bar-in { width: calc(100% - 20px); padding: 10px 10px 10px 16px; gap: 12px; border-radius: 20px; }
+    .bar-hint { display: none; }
+    .status { font-size: 14px; }
+    .approve { font-size: 16px; padding: 15px 18px; flex: 1; max-width: 230px; }
+  }
+  @media (max-width: 360px) {
+    .card { grid-template-columns: 92px minmax(0, 1fr); }
+    .approve { padding: 14px 14px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media (forced-colors: active) {
+    .card, .bar-in, .done-card { border: 1px solid CanvasText; }
+  }
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true"></div>
+
+<main class="wrap" id="app">
+  <header>
+    <p class="eyebrow">
+      <svg width="22" height="22" viewBox="0 0 22 22" aria-hidden="true"><rect width="22" height="22" rx="6" fill="#fff"/><rect x="5" y="6" width="5" height="10" rx="1.5" fill="#1238ff"/><rect x="12" y="6" width="5" height="10" rx="1.5" fill="#1238ff" opacity=".55"/></svg>
+      Video Editor · Storyboard
+    </p>
+    <h1 id="title">Loading the storyboard</h1>
+    <p class="meta" id="meta"></p>
+  </header>
+  <div id="body"></div>
+</main>
+
+<div class="bar" id="bar" hidden>
+  <div class="bar-in">
+    <p class="status" id="status" data-s="saved" role="status" aria-live="polite"><span class="dot" aria-hidden="true"></span><span id="status-text">Saved</span></p>
+    <p class="bar-hint">Change anything, then approve. Claude edits from this page.</p>
+    <button class="approve" id="approve" type="button">
+      <span id="approve-text">Approve and edit</span>
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M3 9h11M10 4.5 14.5 9 10 13.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+  </div>
+</div>
+
+<div class="done" id="done" hidden role="dialog" aria-modal="true" aria-labelledby="done-title">
+  <div class="done-card">
+    <div class="check" aria-hidden="true"><svg width="32" height="32" viewBox="0 0 32 32"><path d="M8 16.5 13.5 22 24 10.5" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+    <h2 id="done-title" tabindex="-1">Approved.</h2>
+    <p>Back in Claude Code, it's editing now.</p>
+    <p class="small">Your notes are the brief. You can close this tab.</p>
+  </div>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var key = new URLSearchParams(location.search).get("t") || "";
+  var $ = function (id) { return document.getElementById(id); };
+  var el = function (tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  };
+  var PENCIL = '<svg width="13" height="13" viewBox="0 0 16 16" aria-hidden="true"><path d="M10.8 2.2a1.6 1.6 0 0 1 2.3 0l.7.7a1.6 1.6 0 0 1 0 2.3L6 13l-3.4.8L3.4 10.4z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg>';
+
+  function api(p) { return p + (p.indexOf("?") < 0 ? "?" : "&") + "t=" + encodeURIComponent(key); }
+  function fmt(s) {
+    s = Math.max(0, Math.round(s));
+    return Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+  }
+  function secs(s) { return (Math.round(s * 10) / 10).toFixed(1).replace(/\.0$/, "") + " s"; }
+  function aspectName(w, h) {
+    var r = w / h, known = [[9, 16], [16, 9], [4, 5], [1, 1], [3, 4], [4, 3], [21, 9]];
+    for (var i = 0; i < known.length; i++) if (Math.abs(r - known[i][0] / known[i][1]) < 0.02) return known[i][0] + ":" + known[i][1];
+    return r < 1 ? "portrait" : "landscape";
+  }
+  function autosize(t) {
+    t.style.height = "auto";
+    t.style.height = t.scrollHeight + 2 + "px";
+  }
+  function notice(title, text) {
+    var box = el("div", "notice");
+    box.appendChild(el("b", null, title));
+    box.appendChild(document.createTextNode(text));
+    $("body").replaceChildren(box);
+  }
+
+  var sb = null, fields = [], dirty = false, timer = null, chain = Promise.resolve(), finished = false;
+
+  function collect() {
+    return {
+      direction: $("direction") ? $("direction").value : undefined,
+      scenes: sb.scenes.map(function (s) {
+        var c = document.querySelector('[data-scene="' + CSS.escape(String(s.id)) + '"]');
+        var o = { id: s.id };
+        ["plan", "why", "note"].forEach(function (k) {
+          var f = c && c.querySelector('[data-k="' + k + '"]');
+          if (f) o[k] = f.value;
+        });
+        return o;
+      })
+    };
+  }
+  function setStatus(s, text) {
+    $("status").setAttribute("data-s", s);
+    $("status-text").textContent = text || (s === "saving" ? "Saving…" : s === "error" ? "Not saved. Is the terminal still running?" : "Saved");
+  }
+  function schedule() {
+    if (finished) return;
+    dirty = true;
+    setStatus("saving");
+    clearTimeout(timer);
+    timer = setTimeout(flush, 450);
+  }
+  function flush() {
+    clearTimeout(timer);
+    chain = chain.then(function () {
+      if (!dirty) return true;
+      dirty = false;
+      return fetch(api("/api/storyboard"), {
+        method: "PUT", headers: { "Content-Type": "application/json" }, body: JSON.stringify(collect()), keepalive: true
+      }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        if (!dirty) setStatus("saved");
+        return true;
+      }).catch(function () { dirty = true; setStatus("error"); return false; });
+    });
+    return chain;
+  }
+
+  function field(cls, label, key, value, id, opts) {
+    opts = opts || {};
+    var wrap = el("div", "field " + cls);
+    var lab = el("label", "lab");
+    lab.htmlFor = id;
+    lab.textContent = label;
+    if (opts.pencil) lab.insertAdjacentHTML("beforeend", PENCIL);
+    var t = el("textarea", "edit");
+    t.id = id; t.rows = 1; t.value = value || ""; t.setAttribute("data-k", key); t.spellcheck = true;
+    if (opts.placeholder) t.placeholder = opts.placeholder;
+    t.addEventListener("input", function () {
+      autosize(t);
+      if (cls === "note") wrap.classList.toggle("filled", !!t.value.trim());
+      schedule();
+    });
+    if (cls === "note" && t.value.trim()) wrap.classList.add("filled");
+    fields.push(t);
+    wrap.appendChild(lab);
+    wrap.appendChild(t);
+    return wrap;
+  }
+
+  function render() {
+    document.title = (sb.title || "Storyboard") + " · Storyboard";
+    $("title").textContent = sb.title || "Storyboard";
+
+    var scenes = sb.scenes.slice();
+    var t0 = Math.min.apply(null, scenes.map(function (s) { return s.start; }));
+    var t1 = Math.max.apply(null, scenes.map(function (s) { return s.end; }));
+    var length = t1 - t0;
+    var fs = sb.frameSize || null;
+    var ar = fs ? fs.width + " / " + fs.height : "9 / 16";
+    var landscape = fs ? fs.width > fs.height : false;
+    document.documentElement.style.setProperty("--ar", ar);
+    $("app").classList.toggle("landscape", landscape);
+
+    var meta = $("meta");
+    meta.replaceChildren();
+    var a = el("span"); a.innerHTML = "<b></b>"; a.firstChild.textContent = scenes.length + (scenes.length === 1 ? " scene" : " scenes"); meta.appendChild(a);
+    var b = el("span"); b.innerHTML = "<b></b>"; b.firstChild.textContent = fmt(length);
+    if (sb.duration && sb.duration - length > 0.5) b.appendChild(document.createTextNode(" cut from " + fmt(sb.duration)));
+    meta.appendChild(b);
+    if (fs) meta.appendChild(el("span", null, aspectName(fs.width, fs.height)));
+    if (sb.video) meta.appendChild(el("span", "file", String(sb.video).split(/[\\/]/).pop()));
+
+    var body = $("body");
+    body.replaceChildren();
+
+    // direction
+    var dir = el("section", "direction");
+    var row = el("div", "lab-row");
+    var dl = el("label", "dlabel", "Direction"); dl.htmlFor = "direction"; dl.insertAdjacentHTML("beforeend", PENCIL.replace('width="13" height="13"', 'width="14" height="14"'));
+    row.appendChild(dl);
+    row.appendChild(el("span", "dhint", "Every field with a pencil is yours to change"));
+    var d = el("textarea"); d.id = "direction"; d.rows = 2; d.value = sb.direction || "";
+    d.addEventListener("input", function () { autosize(d); schedule(); });
+    fields.push(d);
+    dir.appendChild(row); dir.appendChild(d);
+    body.appendChild(dir);
+
+    // timeline strip
+    var sw = el("nav", "strip-wrap"); sw.setAttribute("aria-label", "Scenes on the timeline");
+    var strip = el("div", "strip");
+    scenes.forEach(function (s, i) {
+      var seg = el("button", "seg");
+      seg.type = "button";
+      seg.style.flexGrow = String(Math.max(0.1, s.end - s.start));
+      if (s.frame) seg.style.backgroundImage = 'url("' + api("/media?p=" + encodeURIComponent(s.frame)) + '")';
+      seg.setAttribute("aria-label", "Scene " + (i + 1) + ", " + fmt(s.start) + " to " + fmt(s.end));
+      seg.appendChild(el("span", null, String(i + 1).padStart(2, "0")));
+      seg.addEventListener("click", function () {
+        var c = document.getElementById("scene-" + (i + 1));
+        c.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+        var f = c.querySelector(".plan .edit"); if (f) setTimeout(function () { f.focus({ preventScroll: true }); }, 350);
+      });
+      strip.appendChild(seg);
+    });
+    var ticks = el("div", "ticks");
+    ticks.appendChild(el("span", null, fmt(t0)));
+    ticks.appendChild(el("span", null, fmt(t1)));
+    sw.appendChild(strip); sw.appendChild(ticks);
+    body.appendChild(sw);
+
+    // cards
+    var list = el("ol", "scenes");
+    list.setAttribute("aria-label", "Scenes");
+    scenes.forEach(function (s, i) {
+      var n = i + 1, uid = "s" + n;
+      var li = el("li", "card");
+      li.id = "scene-" + n;
+      li.setAttribute("data-scene", String(s.id));
+      li.setAttribute("aria-labelledby", uid + "-h");
+
+      var fig = el("figure", "shot");
+      var fr = el("div", "frame");
+      if (s.frame) {
+        var img = el("img");
+        img.src = api("/media?p=" + encodeURIComponent(s.frame));
+        img.alt = "Frame from scene " + n + (s.happening ? ": " + s.happening : "");
+        img.loading = n > 3 ? "lazy" : "eager";
+        img.decoding = "async";
+        img.onerror = function () { fr.replaceChildren(el("div", "missing", "Frame missing. Run storyboard.mjs frames again.")); fr.appendChild(tc); };
+        fr.appendChild(img);
+      } else {
+        fr.appendChild(el("div", "missing", "No frame yet. Run storyboard.mjs frames."));
+      }
+      var tc = el("span", "tc", fmt(s.start) + "–" + fmt(s.end));
+      fr.appendChild(tc);
+      fig.appendChild(fr);
+      li.appendChild(fig);
+
+      var top = el("div", "top");
+      var head = el("div", "head");
+      var h = el("h2", "num", String(n).padStart(2, "0"));
+      h.id = uid + "-h";
+      h.setAttribute("aria-label", "Scene " + n + ", " + fmt(s.start) + " to " + fmt(s.end));
+      head.appendChild(h);
+      head.appendChild(el("span", "rule"));
+      head.appendChild(el("span", "dur", secs(s.end - s.start)));
+      top.appendChild(head);
+      if (s.say) top.appendChild(el("blockquote", "say", "“" + s.say.trim().replace(/^["“]|["”]$/g, "") + "”"));
+      li.appendChild(top);
+
+      var f = el("div", "fields");
+      if (s.happening) {
+        var hp = el("div", "field");
+        hp.appendChild(el("p", "lab", "What's happening"));
+        hp.appendChild(el("p", "happen", s.happening));
+        f.appendChild(hp);
+      }
+      f.appendChild(field("plan", "What I'll do", "plan", s.plan, uid + "-plan", { pencil: true }));
+      f.appendChild(field("why", "Why", "why", s.why, uid + "-why", { pencil: true }));
+      f.appendChild(field("note", "Add a note", "note", s.note, uid + "-note", { placeholder: "Anything to change, add or cut here? Claude follows it." }));
+      li.appendChild(f);
+      list.appendChild(li);
+    });
+    body.appendChild(list);
+    body.appendChild(el("p", "foot", "Every change saves into storyboard.json on your computer. Nothing leaves it."));
+
+    $("bar").hidden = false;
+    requestAnimationFrame(function () { fields.forEach(autosize); });
+  }
+
+  function showDone() {
+    finished = true;
+    fields.forEach(function (t) { t.readOnly = true; });
+    $("bar").hidden = true;
+    $("done").hidden = false;
+    $("done-title").focus();
+  }
+
+  $("approve").addEventListener("click", function () {
+    var btn = $("approve");
+    btn.disabled = true;
+    $("approve-text").textContent = "Approving…";
+    clearTimeout(timer);
+    chain.then(function () {
+      return fetch(api("/api/approve"), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(collect()) });
+    }).then(function (r) {
+      if (!r.ok) throw new Error(r.status);
+      dirty = false;
+      showDone();
+    }).catch(function () {
+      btn.disabled = false;
+      $("approve-text").textContent = "Approve and edit";
+      setStatus("error", "Couldn't reach Claude Code. Is the terminal still running?");
+    });
+  });
+
+  window.addEventListener("resize", function () { fields.forEach(autosize); });
+  window.addEventListener("beforeunload", function () { if (dirty && !finished) flush(); });
+  document.addEventListener("keydown", function (e) {
+    if ((e.metaKey || e.ctrlKey) && e.key === "s") { e.preventDefault(); flush(); }
+  });
+
+  if (!key) {
+    $("title").textContent = "Open the link from the terminal";
+    notice("This page needs its key.", "Use the full link that storyboard.mjs printed in the terminal (it ends in ?t=…).");
+    return;
+  }
+  fetch(api("/api/storyboard")).then(function (r) {
+    if (r.status === 403) throw new Error("key");
+    if (!r.ok) throw new Error(r.status);
+    return r.json();
+  }).then(function (data) {
+    sb = data;
+    render();
+    if (sb.approved) showDone();
+  }).catch(function (e) {
+    $("title").textContent = "Storyboard closed";
+    notice(
+      e && e.message === "key" ? "This link is from an earlier session." : "The storyboard server isn't running.",
+      "Back in Claude Code, run: node storyboard.mjs open storyboard.json, then use the new link."
+    );
+  });
+})();
+</script>
+</body>
+</html>

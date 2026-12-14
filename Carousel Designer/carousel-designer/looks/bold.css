@@ -1,0 +1,51 @@
+/* BOLD · a poster in the feed. The brand colour, huge tight grotesk, one
+   object in white clay. For launches, offers, strong opinions. */
+.look-bold { color: #111; }
+.look-bold .slide { background: #F4F1EA; color: #111; font-family: Bricolage, Inter, sans-serif; }
+.look-bold .slide.first, .look-bold .slide.last, .look-bold .slide.tone-brand { background: var(--brand); color: var(--on-brand); }
+.look-bold .slide.tone-ink { background: #111; color: #F4F1EA; }
+.look-bold .title { font-family: Bricolage, sans-serif; font-weight: 800; letter-spacing: -0.035em; line-height: 0.93; font-variation-settings: "opsz" 96; }
+.look-bold .body, .look-bold .sub, .look-bold .tx, .look-bold .col li, .look-bold .quote { font-family: Bricolage, sans-serif; font-variation-settings: "opsz" 24; }
+.look-bold .body { font-weight: 500; }
+.look-bold .kicker { font-family: Bricolage, sans-serif; letter-spacing: 0.02em; text-transform: none; font-size: 34px; font-weight: 700; }
+.look-bold .slide:not(.first):not(.last):not(.tone-brand):not(.tone-ink) .kicker { color: var(--deep); }
+/* the accent: a marker stroke of the brand behind the word */
+.look-bold .hl { background: linear-gradient(transparent 12%, var(--brand) 12%, var(--brand) 92%, transparent 92%); color: var(--on-brand); padding: 0 0.08em; margin: 0 -0.04em; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.look-bold .first .hl, .look-bold .last .hl, .look-bold .tone-brand .hl { background: none; color: inherit; text-decoration: underline; text-decoration-thickness: 0.09em; text-underline-offset: 0.1em; padding: 0; margin: 0; }
+.look-bold .tone-ink .hl { background: none; color: var(--bright); }
+.look-bold .num { color: var(--deep); font-family: Bricolage, sans-serif; font-size: 170px; }
+.look-bold .big { color: var(--deep); font-family: Bricolage, sans-serif; }
+.look-bold .items .mk { background: #111; color: #F4F1EA; }
+.look-bold .m-cross .mk { background: transparent; border: 4px solid #111; color: #111; }
+.look-bold .col.bad { background: #E6E1D6; }
+.look-bold .col.bad li { text-decoration: line-through; text-decoration-thickness: 3px; text-decoration-color: rgba(17,17,17,.35); color: rgba(17,17,17,.7); }
+.look-bold .col.good { background: var(--brand); color: var(--on-brand); }
+.look-bold .action { background: #111; color: #F4F1EA; }
+.look-bold .brand-dark .last .action, .look-bold.brand-dark .last .action { background: #F4F1EA; color: #111; }
+.look-bold .stars { color: var(--deep); }
+.look-bold .deco::before { content: ""; position: absolute; left: var(--pl); right: var(--pr); top: calc(var(--pt) + 80px); height: 4px; background: currentColor; opacity: 0.9; }
+.look-bold .t-quote .main::before { content: "\201C"; font: 800 260px/0.6 Bricolage, sans-serif; color: var(--deep); height: 110px; }
+/* inner slides: the marker at the top, the words anchored at the bottom: a poster, not a document */
+/* inner slides with a picture of the thing: number top, picture in the middle band, words at the bottom.
+   Text-only slides keep number and words together, centred: no dead band. */
+.look-bold .slide.has-viz:not(.first):not(.last) .main, .look-bold .slide.t-stat .main, .look-bold .slide.t-list .main, .look-bold .slide.t-compare .main { justify-content: flex-end; padding-bottom: 20px; }
+.look-bold .slide.has-viz:not(.first):not(.last) .main > :first-child, .look-bold .slide.t-stat .main > :first-child, .look-bold .slide.t-list .main > :first-child, .look-bold .slide.t-compare .main > :first-child { margin-bottom: auto; }
+.look-bold .first .kicker { font-size: 40px; }
+.look-bold .t-quote .main::before { margin-bottom: -10px; }
+.look-bold .t-quote .stars { margin-bottom: 0 !important; }
+.look-bold .first .av.ini, .look-bold .last .av.ini, .look-bold .tone-brand .av.ini { background: var(--on-brand); color: var(--brand); }
+/* a brand that can't darken into text (yellow, lime): numbers sit on a block of the brand */
+.look-bold.brand-ink .slide:not(.first):not(.last):not(.tone-ink):not(.tone-brand) .num,
+.look-bold.brand-ink .slide:not(.first):not(.last):not(.tone-ink):not(.tone-brand) .big { color: #111; background: var(--brand); align-self: flex-start; padding: 0.04em 0.12em 0; }
+.look-bold .tone-ink .big, .look-bold .tone-ink .num { color: var(--bright); background: none; }
+.look-bold .tone-ink .kicker { color: var(--bright); }
+.look-bold .title { word-spacing: 0.07em; }
+/* poster layout with a picture of the thing: number top, picture in the middle band, words at the bottom */
+.look-bold .has-viz .main > .num { margin-bottom: 0 !important; }
+.look-bold .has-viz .viz { order: 0; margin: auto 0; font-size: 36px; }
+.look-bold .viz-chat .vc:not(.me), .look-bold .vf { background: #fff; }
+
+/* the number always sits at the top, at the same height on every slide; text-only slides centre their words in the space under it */
+.look-bold .slide.t-point:not(.has-viz) .main { justify-content: flex-start; }
+.look-bold .slide.t-point:not(.has-viz) .main > .num + * { margin-top: auto; }
+.look-bold .slide.t-point:not(.has-viz) .main > :last-child { margin-bottom: auto; }
